@@ -6,7 +6,7 @@ import type {
   InterviewStage,
 } from "@/lib/types";
 
-const BASE = process.env.NEXT_PUBLIC_API_URL || "";
+const BASE = process.env.NEXT_PUBLIC_API_URL || "/_/backend/api";
 
 /** @deprecated 图片已迁移至 Supabase Storage，screenshot_path 存储完整 URL */
 export const IMAGE_BASE = `${BASE}/ai/images`;
