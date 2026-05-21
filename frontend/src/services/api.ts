@@ -6,10 +6,10 @@ import type {
   InterviewStage,
 } from "@/lib/types";
 
-const BASE = "http://localhost:8000/api";
+const BASE = process.env.NEXT_PUBLIC_API_URL || "";
 
 /** @deprecated 图片已迁移至 Supabase Storage，screenshot_path 存储完整 URL */
-export const IMAGE_BASE = "http://localhost:8000/api/ai/images";
+export const IMAGE_BASE = `${BASE}/ai/images`;
 
 /** 返回图片的完整 URL，兼容旧数据中仅保存文件名的情况 */
 export function getImageUrl(screenshotPath: string): string {
