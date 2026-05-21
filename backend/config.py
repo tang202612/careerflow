@@ -8,6 +8,9 @@ class Settings(BaseSettings):
     llm_model: str = "gpt-4o"
     baidu_ocr_api_key: str = ""
     baidu_ocr_secret_key: str = ""
+    supabase_url: str = ""
+    supabase_key: str = ""
+    supabase_bucket: str = "screenshots"
 
     class Config:
         env_file = ".env"

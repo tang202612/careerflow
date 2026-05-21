@@ -14,7 +14,7 @@ import {
   updateStage,
   deleteStage,
 } from "@/services/api";
-import { IMAGE_BASE } from "@/services/api";
+import { getImageUrl } from "@/services/api";
 
 /* ────────────────────────────────────────────────────────────────
    System status timeline
@@ -411,7 +411,7 @@ export default function JobDetailPage() {
               className="bg-white rounded-2xl shadow-[0_1px_3px_rgba(0,0,0,.04)] overflow-hidden cursor-pointer hover:shadow-[0_4px_16px_rgba(0,0,0,.08)] transition-all duration-200"
             >
               <img
-                src={`${IMAGE_BASE}/${job.screenshot_path}`}
+                src={getImageUrl(job.screenshot_path)}
                 alt="原始截图"
                 className="w-full max-h-48 object-cover"
               />
@@ -440,7 +440,7 @@ export default function JobDetailPage() {
           onClick={() => setLightboxOpen(false)}
         >
           <img
-            src={`${IMAGE_BASE}/${job.screenshot_path}`}
+            src={getImageUrl(job.screenshot_path)}
             alt="原始截图（原始大小）"
             className="max-w-full max-h-full object-contain"
             onClick={(e) => e.stopPropagation()}

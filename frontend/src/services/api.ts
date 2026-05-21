@@ -7,7 +7,16 @@ import type {
 } from "@/lib/types";
 
 const BASE = "http://localhost:8000/api";
+
+/** @deprecated 图片已迁移至 Supabase Storage，screenshot_path 存储完整 URL */
 export const IMAGE_BASE = "http://localhost:8000/api/ai/images";
+
+/** 返回图片的完整 URL，兼容旧数据中仅保存文件名的情况 */
+export function getImageUrl(screenshotPath: string): string {
+  if (!screenshotPath) return "";
+  if (screenshotPath.startsWith("http")) return screenshotPath;
+  return `${IMAGE_BASE}/${screenshotPath}`;
+}
 
 async function request<T>(
   url: string,
